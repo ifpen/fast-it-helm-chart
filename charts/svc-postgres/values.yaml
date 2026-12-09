@@ -142,7 +142,13 @@ env:
     existingSecret: ""
     values: {}
 
+pgadmin:
+  enabled: true
+
 cluster:
+  nameOverride: ""
+  postgresql:
+    extensions: []
   monitoring:
     enabled: true
   createSecret: true
@@ -158,6 +164,7 @@ cluster:
     size: 80Gi
   initdb:
     auto: true
+    postInitApplicationSQL: []
 
 
 version: "16"

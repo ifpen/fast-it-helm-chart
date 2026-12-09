@@ -8,9 +8,18 @@ spec:
   storage:
     size: {{ .Values.cluster.storage.size | quote }}
   imageName: {{ include "svc-postgres.clusterImage" . }}
+  {{- with (.Values.cluster.postgresql | default dict).extensions }}
+  postgresql:
+    extensions:
+      {{- toYaml . | nindent 6 }}
+  {{- end }}
   bootstrap:
     initdb:
       database: {{ .Values.database.name | quote }}
       owner: {{ .Values.database.owner | quote }}
       secret:
         name: {{ .Values.database.secret | quote }}
+      {{- with (.Values.cluster.initdb | default dict).postInitApplicationSQL }}
+      postInitApplicationSQL:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
