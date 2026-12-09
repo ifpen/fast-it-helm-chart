@@ -5,3 +5,6 @@ charts/*/Chart.lock
 
 # Worktree gh-pages utilisé par le script de release
 .gh-pages/
+
+# git
+*.patch
