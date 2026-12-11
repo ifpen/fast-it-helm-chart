@@ -73,7 +73,11 @@ Create the name of the service account to use
 
 
 {{- define "svc-postgres.clusterName" -}}
+{{- if .Values.cluster.nameOverride -}}
+{{- .Values.cluster.nameOverride -}}
+{{- else -}}
 {{- printf "%s-cluster" (include "svc-postgres.fullname" .) | trunc 63 | trimSuffix "-" -}}
+{{- end -}}
 {{- end -}}
 
 
