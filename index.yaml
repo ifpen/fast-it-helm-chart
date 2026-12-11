@@ -169,6 +169,35 @@ entries:
     version: 0.1.2-rc.1
   webapp:
   - apiVersion: v2
+    created: "2026-12-11T14:49:34.826407675Z"
+    dependencies:
+    - alias: back
+      name: webcomponent
+      repository: file://../webcomponent
+      version: '>= 0.1.0'
+    - alias: front
+      condition: front.enabled
+      name: webcomponent
+      repository: file://../webcomponent
+      version: '>= 0.1.0'
+    - alias: postgres
+      condition: postgres.enabled
+      name: svc-postgres
+      repository: file://../svc-postgres
+      version: '>= 0.1.0'
+    - alias: mongodb
+      condition: mongodb.enabled
+      name: svc-mongodb
+      repository: file://../svc-mongodb
+      version: '>= 0.1.0'
+    description: Fast-IT Meta Helm-Chart for WebApps
+    digest: 91bc5b8e336a771900da6957d4416c57f0dc351545959cae5005d6615245744e
+    name: webapp
+    type: application
+    urls:
+    - https://github.com/ifpen/fast-it-helm-chart/releases/download/webapp-0.1.6/webapp-0.1.6.tgz
+    version: 0.1.6
+  - apiVersion: v2
     created: "2026-12-11T14:27:47.937386378Z"
     dependencies:
     - alias: back
@@ -510,4 +539,4 @@ entries:
     urls:
     - https://github.com/ifpen/fast-it-helm-chart/releases/download/webcomponent-0.1.0-rc.1/webcomponent-0.1.0-rc.1.tgz
     version: 0.1.0-rc.1
-generated: "2026-12-11T14:27:47.934588448Z"
+generated: "2026-12-11T14:49:34.823919041Z"
