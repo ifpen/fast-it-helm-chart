@@ -12,7 +12,7 @@ stringData:
         "1": {
           "Name": "PostgreSQL Database",
           "Group": "Servers",
-          "Host": "{{ include "svc-postgres.clusterName" .Subcharts.postgres }}-rw.{{ .Release.Namespace }}.svc.cluster.local",
+          "Host": {{ printf "%s-rw.%s.svc.%s" (include "svc-postgres.clusterName" .Subcharts.postgres) .Release.Namespace .Values.global.clusterDomain | quote }}",
           "Port": {{ required "postgres.database.port is required when postgres.enabled=true" .Values.postgres.database.port }},
           "MaintenanceDB": {{ required "postgres.database.name is required when postgres.enabled=true" .Values.postgres.database.name | quote }},
           "Username": {{ required "postgres.database.owner is required when postgres.enabled=true" .Values.postgres.database.owner | quote }},

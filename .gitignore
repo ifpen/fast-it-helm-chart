@@ -8,3 +8,4 @@ charts/*/Chart.lock
 
 # git
 *.patch
+local
