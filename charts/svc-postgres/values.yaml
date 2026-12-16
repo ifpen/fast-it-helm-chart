@@ -162,8 +162,12 @@ cluster:
   instances: 1
   storage:
     size: 80Gi
+  # CNPG source connections. Secret references use the destination namespace.
+  externalClusters: []
   initdb:
     auto: true
+    # Optional CNPG bootstrap.initdb.import configuration (see README).
+    import: {}
     postInitApplicationSQL: []
 
 
