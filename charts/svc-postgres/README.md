@@ -88,6 +88,43 @@ Identique à [`webcomponent`](../webcomponent/README.md#exposition) : `ingress.e
 
 Les autres clés de pod (`serviceAccount`, `podAnnotations`, `podLabels`, `podSecurityContext`, `securityContext`, `volumes`, `volumeMounts`, `nodeSelector`, `tolerations`, `affinity`, `autoscaling`) fonctionnent comme dans `webcomponent`.
 
+## Import initial depuis un autre namespace
+
+À la création du cluster uniquement, CNPG peut importer une base via un dump logique.
+Cet exemple copie la base `orders` du cluster `orders-pg` du namespace `orders-qa`
+vers `database.name`, avec `database.owner` comme propriétaire. Il ne maintient
+aucune réplication. Avec le chart `webapp`, placer ces valeurs sous `postgres`.
+
+```yaml
+cluster:
+  externalClusters:
+    - name: source
+      connectionParameters:
+        host: orders-pg-rw.orders-qa.svc
+        port: "5432"
+        user: orders_reader
+        dbname: orders
+        sslmode: verify-full
+      sslRootCert:
+        name: orders-source-ca
+        key: ca.crt
+      password:
+        name: orders-source-login
+        key: password
+  initdb:
+    import:
+      type: microservice
+      databases:
+        - orders
+      source:
+        externalCluster: source
+```
+
+- Utiliser le Service `<cluster>-rw.<namespace>.svc` de la source. Vérifier que le certificat couvre ce nom et que les politiques réseau autorisent la connexion TCP sur le port 5432.
+- Préparer les deux Secrets **dans le namespace cible** avant le bootstrap. Fournir uniquement le certificat public de la CA et le mot de passe du lecteur source. Le Secret `database.secret` reste celui de la destination.
+- Autoriser le compte source à se connecter et à exporter tous les objets de la base. Vérifier la compatibilité des versions PostgreSQL et la disponibilité des extensions requises.
+- Le nom `source.externalCluster` doit correspondre au champ `name` d'une entrée de `cluster.externalClusters`. Sans `cluster.initdb.import`, le chart conserve son initialisation habituelle.
+
 ## Points d'attention
 
 - **Le Secret `servers.json` n'est pas créé par ce chart.** Utilisé seul, le pod pgAdmin reste bloqué en `ContainerCreating` tant que le Secret `<fullname>-serverconfig-sec` (ou `admin.secret`) n'existe pas. Sous `webapp`, il est généré automatiquement.

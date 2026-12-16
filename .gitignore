@@ -8,4 +8,9 @@ charts/*/Chart.lock
 
 # git
 *.patch
+<<<<<<< HEAD
 local
+=======
+
+local/
+>>>>>>> 14670f2 (chore: (gitignore) add local folder to ignorelist)

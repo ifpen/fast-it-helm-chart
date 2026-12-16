@@ -13,6 +13,10 @@ spec:
     extensions:
       {{- toYaml . | nindent 6 }}
   {{- end }}
+  {{- with .Values.cluster.externalClusters }}
+  externalClusters:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
   bootstrap:
     initdb:
       database: {{ .Values.database.name | quote }}
@@ -21,5 +25,19 @@ spec:
         name: {{ .Values.database.secret | quote }}
       {{- with (.Values.cluster.initdb | default dict).postInitApplicationSQL }}
       postInitApplicationSQL:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with (.Values.cluster.initdb | default dict).import }}
+      {{- $source := required "cluster.initdb.import.source.externalCluster is required" (dig "source" "externalCluster" "" .) }}
+      {{- $found := false }}
+      {{- range $.Values.cluster.externalClusters }}
+        {{- if eq .name $source }}
+          {{- $found = true }}
+        {{- end }}
+      {{- end }}
+      {{- if not $found }}
+        {{- fail (printf "No cluster.externalClusters entry named %q for initdb import" $source) }}
+      {{- end }}
+      import:
         {{- toYaml . | nindent 8 }}
       {{- end }}
