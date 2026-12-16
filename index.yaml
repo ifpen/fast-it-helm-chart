@@ -92,6 +92,17 @@ entries:
   svc-postgres:
   - apiVersion: v2
     appVersion: "9"
+    created: "2026-12-16T05:43:00.398764212Z"
+    description: Fast-IT Helm Chart for a CNPG cluster alongside PG Admin for external
+      access
+    digest: 4fb87d138b276ac05c539951133ac23674de7465067428d8f6976432a13d74ea
+    name: svc-postgres
+    type: application
+    urls:
+    - https://github.com/ifpen/fast-it-helm-chart/releases/download/svc-postgres-0.2.0-rc.2/svc-postgres-0.2.0-rc.2.tgz
+    version: 0.2.0-rc.2
+  - apiVersion: v2
+    appVersion: "9"
     created: "2026-12-09T08:05:33.130310652Z"
     description: Fast-IT Helm Chart for a CNPG cluster alongside PG Admin for external
       access
@@ -539,4 +550,4 @@ entries:
     urls:
     - https://github.com/ifpen/fast-it-helm-chart/releases/download/webcomponent-0.1.0-rc.1/webcomponent-0.1.0-rc.1.tgz
     version: 0.1.0-rc.1
-generated: "2026-12-11T14:49:34.823919041Z"
+generated: "2026-12-16T05:43:00.398001596Z"
